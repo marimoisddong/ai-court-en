@@ -1,0 +1,76 @@
+{
+ "reversals": [
+  {
+   "key": "products-food-instant",
+   "catName": "Instant Noodles & Ready Meals",
+   "group": "Food & Drink",
+   "winner": "Nongshim Shin Ramyun",
+   "winnerRank": 1,
+   "winnerPrev": 2,
+   "loser": "Samyang Buldak",
+   "loserRank": 2,
+   "loserPrev": 1,
+   "score": 1106
+  },
+  {
+   "key": "products-food-beer",
+   "catName": "Beer",
+   "group": "Food & Drink",
+   "winner": "Asahi Super Dry",
+   "winnerRank": 2,
+   "winnerPrev": 3,
+   "loser": "Heineken",
+   "loserRank": 3,
+   "loserPrev": 2,
+   "score": 1003
+  },
+  {
+   "key": "content-tv-kdramas",
+   "catName": "K-Dramas",
+   "group": "TV & Streaming",
+   "winner": "Stranger (Secret Forest)",
+   "winnerRank": 4,
+   "winnerPrev": 5,
+   "loser": "The Glory",
+   "loserRank": 5,
+   "loserPrev": 4,
+   "score": 997
+  },
+  {
+   "key": "content-gaming-console",
+   "catName": "Console Games",
+   "group": "Games",
+   "winner": "The Legend of Zelda: Breath of the Wild",
+   "winnerRank": 1,
+   "winnerPrev": 3,
+   "loser": "The Legend of Zelda: Ocarina of Time",
+   "loserRank": 2,
+   "loserPrev": 1,
+   "score": 116
+  },
+  {
+   "key": "content-gaming-mobile",
+   "catName": "Mobile Games",
+   "group": "Games",
+   "winner": "Genshin Impact",
+   "winnerRank": 1,
+   "winnerPrev": 2,
+   "loser": "Roblox",
+   "loserRank": 2,
+   "loserPrev": 1,
+   "score": 106
+  },
+  {
+   "key": "software-ai-image",
+   "catName": "AI Image Generators",
+   "group": "AI & Automation",
+   "winner": "Ideogram",
+   "winnerRank": 4,
+   "winnerPrev": 6,
+   "loser": "Photoroom",
+   "loserRank": 5,
+   "loserPrev": 4,
+   "score": 7
+  }
+ ]
+}

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>AI 6-Judge Debate Court — Six AI jurors settle your argument</title>
+  <meta name="description" content="Settle your argument in a minute. Write two claims, six AI jurors (ChatGPT, Claude, Gemini, Naver AI Briefing, Naver AI Tab, Google AI Overviews) vote using GenRank data, and the loser pays a penalty." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="AI 6-Judge Debate Court" />
+  <meta property="og:title" content="AI 6-Judge Debate Court ⚖️" />
+  <meta property="og:description" content="Type your claim, share a challenge link, and six AI jurors deliver a verdict. The loser pays the penalty!" />
+  <meta property="og:image" content="thumbnail.png" />
+  <meta property="og:image:width" content="1920" />
+  <meta property="og:image:height" content="1080" />
+  <meta property="og:image:alt" content="AI 6-Judge Debate Court — ChatGPT vs Claude, 4 to 2 for the plaintiff!" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AI 6-Judge Debate Court ⚖️" />
+  <meta name="twitter:description" content="You vs your rival. Six AI jurors. One verdict. Loser pays the penalty!" />
+  <meta name="twitter:image" content="thumbnail.png" />
+  <meta name="theme-color" content="#14151d" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚖️</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800;900&display=swap" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <noscript><p class="sample-banner">This app needs JavaScript. Please turn it on in your browser settings.</p></noscript>
+  <div id="sampleBanner" class="sample-banner" hidden>🧪 Exploring with sample data — numbers are not real GenRank values</div>
+
+  <header class="hero">
+    <button type="button" id="soundBtn" class="sound-btn" aria-label="Turn sound on">🔇</button>
+    <p class="kicker">AI JURY · REAL DATA · ZERO MERCY</p>
+    <h1><span class="gavel" aria-hidden="true">⚖️</span> AI 6-Judge <span class="gold">Debate Court</span></h1>
+    <p class="sub">Two claims. Six AI jurors. One verdict. The loser pays the penalty.</p>
+  </header>
+
+  <main>
+    <div id="home" class="home-grid">
+      <!-- Input -->
+      <section id="form">
+        <form id="caseForm" class="card form" autocomplete="off">
+          <!-- Opened from a challenge link -->
+          <div id="respond" class="respond" hidden>
+            <p class="respond-name" id="chName"></p>
+            <p class="respond-claim" id="chClaim"></p>
+            <button type="button" class="link-btn" id="chCancel">Ignore the challenge and start fresh</button>
+          </div>
+
+          <div class="party a" id="partyA">
+            <input id="nameA" class="name" maxlength="12" placeholder="✎ Your name" aria-label="Your name" />
+            <textarea id="claimA" rows="2" maxlength="220" placeholder="Your claim (e.g., Pineapple belongs on pizza)" aria-label="Your claim"></textarea>
+          </div>
+          <div class="vs" aria-hidden="true">VS</div>
+          <div class="party b">
+            <input id="nameB" class="name" maxlength="12" placeholder="✎ Rival’s name" aria-label="Rival’s name" />
+            <textarea id="claimB" rows="2" maxlength="220" placeholder="Rival’s claim (or leave it blank and use ‘Get a rebuttal’ below)" aria-label="Rival’s claim"></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary" id="judgeBtn">⚖️ Judge Now</button>
+          <button type="button" class="btn-secondary" id="challengeBtn">📨 Get a rebuttal <small>Write your claim and send a link</small></button>
+          <p class="form-error" id="formError" role="alert"></p>
+          <div class="chips" id="presetChips"><span class="chips-label">Try</span></div>
+        </form>
+      </section>
+
+      <!-- Today's Trials (data/highlights.json: this week's GenRank rank reversals) -->
+      <section id="today" class="today" hidden>
+        <h2 class="today-title">🔥 Today’s Trials <em>Matchups that flipped this week on GenRank</em></h2>
+        <div id="todayList" class="today-list"></div>
+      </section>
+    </div>
+
+    <!-- Challenge sent -->
+    <section id="sent" class="card sent" hidden>
+      <p class="sent-title">📨 Challenge ready!</p>
+      <p class="sent-preview" id="sentPreview"></p>
+      <p class="hint">The moment your rival opens the link and writes a rebuttal, the verdict drops. They’ll share the result link back with you.</p>
+      <button type="button" class="btn-primary" id="sentCopy">🔗 Send the challenge link</button>
+      <button type="button" class="link-btn" id="sentBack">← Back to start</button>
+    </section>
+
+    <!-- Result -->
+    <section id="result" hidden>
+      <p id="linkNote" class="link-note" hidden></p>
+      <div class="result-grid">
+        <div class="result-main">
+          <article id="verdictCard" class="verdict" aria-live="polite">
+            <div class="verdict-top"><span id="caseNo"></span><span>AI 6-Judge Debate Court</span></div>
+            <div class="claims" id="claimsBox"></div>
+            <div class="order">
+              <p class="verdict-sub" id="verdictSub"></p>
+              <h2 class="verdict-text" id="verdictText"></h2>
+              <div class="votes" id="voteDots"></div>
+              <p class="loss" id="lossLine"></p>
+            </div>
+            <div class="stamp" id="stamp">VERDICT</div>
+            <div class="penalty-box">
+              <span class="penalty-label">PENALTY</span>
+              <p id="sentence"></p>
+              <button type="button" class="link-btn" id="customPenalty" aria-label="Write your own penalty">✍️</button>
+            </div>
+          </article>
+
+          <div class="actions">
+            <button class="btn primary" id="shareLink">🔗 Share Verdict</button>
+            <button class="btn" id="saveImg">🖼️ Save Image</button>
+            <button class="btn" id="rerollPenalty">🎲 New Penalty</button>
+          </div>
+          <div class="fair">Was this verdict fair?
+            <button type="button" id="fairUp">👍 Fair enough</button>
+            <button type="button" id="fairDown">😤 Robbed</button>
+          </div>
+        </div>
+
+        <aside class="result-side">
+          <h3 class="jury-title">🧑‍⚖️ One-line verdicts <small>tap a juror for the evidence</small></h3>
+          <ul id="jury" class="jury"></ul>
+          <p class="jury-note">※ One-line verdicts are generated from each AI’s GenRank citation and mention data. They are not words that AI actually said; only text inside quotation marks (“ ”) is an excerpt of an actual answer, translated from Korean.</p>
+          <details id="evidence" class="card evidence" hidden></details>
+
+          <div class="actions2">
+            <button class="btn" id="rematch">🔁 Rematch</button>
+            <button class="btn" id="retrial">⚖️ Demand Retrial</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <details class="card profiles" id="profilesBox">
+      <summary>🧬 Who are the six jurors? <em>Their instincts come from GenRank citation statistics</em></summary>
+      <div id="profiles"></div>
+      <p class="hint" id="profileHint">Each AI’s cited sources, grouped by type.</p>
+    </details>
+  </main>
+
+  <!-- Verdict ceremony -->
+  <div id="court" class="court" hidden role="dialog" aria-label="Delivering the verdict">
+    <div class="court-inner">
+      <p class="court-msg" id="courtMsg"></p>
+      <div class="court-score" id="courtScore" hidden>
+        <span class="cs a"><b id="courtA"></b><strong id="courtSA">0</strong></span>
+        <span class="cs-vs">:</span>
+        <span class="cs b"><strong id="courtSB">0</strong><b id="courtB"></b></span>
+      </div>
+      <div class="court-jury" id="courtJury"></div>
+      <div class="court-stamp" id="courtStamp" hidden></div>
+      <p class="court-skip">Tap anywhere to skip</p>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>Source: <a href="https://www.genrank.com" target="_blank" rel="noopener">GenRank.com</a> · Measured week: <span id="weekLabel">-</span></p>
+    <p class="disclaimer">AI-recommended rankings do not reflect product quality or sales rank.</p>
+    <p class="disclaimer">Verdicts are for fun and have no bearing on real relationships or legal matters.</p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
