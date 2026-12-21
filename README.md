@@ -13,20 +13,15 @@ python3 -m http.server 8080
 # open http://localhost:8080
 ```
 
-## Hosting (for Chroma — playable public link)
+## Hosting (live)
 
-A Chroma playable link must be public, embeddable and not password-protected/unlisted. Suggested route — a **new** GitHub Pages repo, leaving the existing Korean repository `marimoisddong/ai-court` untouched:
+Hosted on GitHub Pages in its own public repo, leaving the existing Korean repository `marimoisddong/ai-court` untouched:
 
-1. From this folder, create and push a new public repo (example name: `ai-court-en`):
-   ```bash
-   git init -b main
-   git add .
-   git commit -m "AI 6-Judge Debate Court — English edition (Chroma Awards S2)"
-   gh repo create marimoisddong/ai-court-en --public --source . --push
-   ```
-2. In the repo: **Settings → Pages → Deploy from a branch → main / (root)**.
-3. Playable URL: `https://marimoisddong.github.io/ai-court-en/` (static files at repo root: `index.html`, `app.js`, `style.css`, `data/`).
-4. Download link: upload `AI_6-Judge_Debate_Court.zip` (in the parent `chroma_s2/` folder) as a GitHub Release asset or Google Drive file with public access.
+- **Playable URL:** https://marimoisddong.github.io/ai-court-en/
+- **Download (v1.0 Release asset):** https://github.com/marimoisddong/ai-court-en/releases/download/v1.0/AI_6-Judge_Debate_Court.zip
+- **Repository:** https://github.com/marimoisddong/ai-court-en
+
+GitHub Pages is served from the `gh-pages` branch (kept identical to `main`; the REST API call to set Pages from `main` was refused with 403, so Pages was enabled by pushing `gh-pages`). Static files at repo root: `index.html`, `app.js`, `style.css`, `data/`.
 
 ## Files
 

@@ -2,8 +2,8 @@
 
 **Title:** AI 6-Judge Debate Court
 **Category:** Game → Experimental & Open Format
-**Playable link:** *(to be added after hosting — must be public, not unlisted/password-protected; see README.md)*
-**Download link:** *(to be added — zip of this folder / GitHub Release)*
+**Playable link:** https://marimoisddong.github.io/ai-court-en/
+**Download link:** https://github.com/marimoisddong/ai-court-en/releases/download/v1.0/AI_6-Judge_Debate_Court.zip
 **Gameplay video:** `gameplay.mp4` — 44 s, 1920×1080, 30 fps, stereo AAC
 **Thumbnail:** `thumbnail.png` — 1920×1080
 
@@ -72,9 +72,9 @@ Created by **Ahyeon Kim (김아현)** · English edition for Chroma Awards Seaso
 
 ### Submission checklist (for the main agent / user — do not paste)
 
-- [ ] Host `ai_court_en/` on a **new** public GitHub Pages repo (e.g. `ai-court-en`) — do **not** modify `marimoisddong/ai-court`.
-- [ ] Put the hosting URL into **Playable link** (public, embeddable, no password/unlisted).
-- [ ] Upload the zip of this folder (or a GitHub Release asset) and put the URL into **Download link**.
+- [x] Host `ai_court_en/` on a **new** public GitHub Pages repo (`marimoisddong/ai-court-en`) — `marimoisddong/ai-court` left untouched.
+- [x] Put the hosting URL into **Playable link** (public, embeddable, no password/unlisted).
+- [x] Upload the zip of this folder as a GitHub Release asset and put the URL into **Download link**.
 - [ ] Attach `gameplay.mp4` and `thumbnail.png` if the form asks for them; if a YouTube link is requested, upload as Public.
 - [ ] Tool Tag: Claude (Anthropic) + Pickle (AI assistant); describe usage as above.
 - [ ] Do **not** enable Distribution Opt-In unless the creator wants it.
